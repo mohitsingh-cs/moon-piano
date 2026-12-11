@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bvptsl78psubs"]
+
+[ext_resource type="Script" uid="uid://cxncoflj45k14" path="res://hands/gun.gd" id="1_2ecml"]
+[ext_resource type="PackedScene" uid="uid://c1bnq83851e46" path="res://hands/bullet.tscn" id="2_6x7r2"]
+[ext_resource type="Script" uid="uid://bwgk1kglkhvat" path="res://hands/pickup.gd" id="3_6x7r2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2of5o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c88mo"]
+material = SubResource("StandardMaterial3D_2of5o")
+size = Vector3(0.01, 0.01, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c88mo"]
+size = Vector3(0.01, 0.01, 0.2)
+
+[node name="Gun" type="RigidBody3D" unique_id=1278264429]
+script = ExtResource("1_2ecml")
+bullet_scene = ExtResource("2_6x7r2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1588069204]
+mesh = SubResource("BoxMesh_c88mo")
+script = ExtResource("3_6x7r2")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1624826694]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1818498818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.0167164e-05)
+shape = SubResource("BoxShape3D_c88mo")

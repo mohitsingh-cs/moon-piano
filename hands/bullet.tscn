@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c1bnq83851e46"]
+
+[ext_resource type="Script" uid="uid://dw7cch7btbe8p" path="res://hands/bullet.gd" id="1_12hsy"]
+[ext_resource type="PackedScene" uid="uid://dx2v7nxtdy84o" path="res://hands/explosion.tscn" id="2_6oqgw"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_stsbv"]
+radius = 0.04
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4njcl"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="bullet" type="Area3D" unique_id=1892393626]
+script = ExtResource("1_12hsy")
+explosion_scene = ExtResource("2_6oqgw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1258175326]
+mesh = SubResource("SphereMesh_stsbv")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=515767389]
+shape = SubResource("BoxShape3D_4njcl")
+
+[node name="Timer" type="Timer" parent="." unique_id=380660335]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
