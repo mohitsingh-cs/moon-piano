@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://diq27eo36vp3o"]
+
+[ext_resource type="Script" uid="uid://bmgk7nx6i65md" path="res://hands/button.gd" id="1_7rko7"]
+[ext_resource type="AudioStream" uid="uid://b4eiilodjw8c7" path="res://hands/note_c.wav" id="2_xa452"]
+[ext_resource type="Script" uid="uid://c4gux8jw8wguy" path="res://hands/piano_key_sound.gd" id="3_n43fk"]
+[ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="4_n43fk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7sor"]
+size = Vector3(0.03, 0.02, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_00tvn"]
+size = Vector3(0.03, 0.01, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r04n3"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="FontVariation" id="FontVariation_c88mo"]
+base_font = ExtResource("4_n43fk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ka1y"]
+albedo_color = Color(1, 0.7764706, 0.41960785, 1)
+metallic = 0.75
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_stsbv"]
+material = SubResource("StandardMaterial3D_5ka1y")
+size = Vector3(0.003, 0.003, 0.003)
+
+[node name="PianoKeyC2" type="Area3D" unique_id=1119412009]
+script = ExtResource("1_7rko7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=623182098]
+transform = Transform3D(1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1.0000001, 0, 0.005, 0)
+shape = SubResource("BoxShape3D_g7sor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=581901329]
+mesh = SubResource("BoxMesh_00tvn")
+surface_material_override/0 = SubResource("StandardMaterial3D_r04n3")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1992019987]
+stream = ExtResource("2_xa452")
+volume_db = 40.441
+max_db = 4.121
+script = ExtResource("3_n43fk")
+
+[node name="NoteLabel" type="Label3D" parent="." unique_id=320509200]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0065, 0.029)
+pixel_size = 0.0007
+modulate = Color(0.13, 0.16, 0.2, 1)
+text = "C"
+font = SubResource("FontVariation_c88mo")
+outline_size = 0
+
+[node name="KeyParticles" type="CPUParticles3D" parent="." unique_id=1332263059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, -0.060028862)
+emitting = false
+amount = 18
+lifetime = 0.35000000000000003
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_stsbv")
+direction = Vector3(0, 1, 1)
+spread = 25.0
+gravity = Vector3(0, -0.4, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

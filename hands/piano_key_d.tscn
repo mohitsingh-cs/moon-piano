@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c3yo55vfg2paq"]
+
+[ext_resource type="Script" uid="uid://bmgk7nx6i65md" path="res://hands/button.gd" id="1_24uv7"]
+[ext_resource type="AudioStream" uid="uid://teataxit86yr" path="res://hands/note_d.wav" id="2_24uv7"]
+[ext_resource type="Script" uid="uid://c4gux8jw8wguy" path="res://hands/piano_key_sound.gd" id="3_3cmis"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7sor"]
+size = Vector3(0.03, 0.01, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_00tvn"]
+size = Vector3(0.03, 0.01, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r04n3"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[node name="PianoKeyC" type="Area3D" unique_id=1119412009]
+script = ExtResource("1_24uv7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=623182098]
+transform = Transform3D(1.0000001, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1.0000001, 0, 0, 0)
+shape = SubResource("BoxShape3D_g7sor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=581901329]
+mesh = SubResource("BoxMesh_00tvn")
+surface_material_override/0 = SubResource("StandardMaterial3D_r04n3")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1992019987]
+stream = ExtResource("2_24uv7")
+script = ExtResource("3_3cmis")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
