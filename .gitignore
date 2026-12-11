@@ -1,0 +1,14 @@
+.dropbox.attr
+Thumbs.db
+.import/*
+.godot/*
+dev/*
+android/*
+*.apk
+*.zip
+
+.DS_Store
+*.keystore
+*.jks
+export_presets.cfg
+.env
