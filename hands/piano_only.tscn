@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://coqhlkj3ld73t"]
+
+[ext_resource type="Script" uid="uid://c6w8h2do7uwvs" path="res://hands/white_keys.gd" id="8_nauh1"]
+[ext_resource type="AudioStream" uid="uid://duuokc4axjx2q" path="res://hands/note_0.wav" id="9_o84lk"]
+[ext_resource type="AudioStream" uid="uid://df61isle40ufr" path="res://hands/note_2.wav" id="10_huadb"]
+[ext_resource type="AudioStream" uid="uid://d36axvnsy4auj" path="res://hands/note_4.wav" id="11_1tbti"]
+[ext_resource type="AudioStream" uid="uid://vhr5lw1h22le" path="res://hands/note_5.wav" id="12_b8aux"]
+[ext_resource type="AudioStream" uid="uid://b56dwuv7kepap" path="res://hands/note_7.wav" id="13_exdd3"]
+[ext_resource type="AudioStream" uid="uid://cumpd22y1wwg2" path="res://hands/note_9.wav" id="14_rdsuw"]
+[ext_resource type="AudioStream" uid="uid://dmytl2ky3lp47" path="res://hands/note_11.wav" id="15_a0hdy"]
+[ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="16_r04c5"]
+[ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="24_bblix"]
+[ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="26_yj6em"]
+[ext_resource type="Texture2D" uid="uid://diivx7fpeni7v" path="res://assets/moon_backdrop/earth.png" id="BlueMarble"]
+[ext_resource type="AudioStream" uid="uid://cjdts8ehqr5wb" path="res://assets/audio/lesson_complete.wav" id="CompletionChime"]
+[ext_resource type="FontFile" uid="uid://bt6meexndyuil" path="res://examples_dd3d/Roboto-Bold.ttf" id="FontFile_lesson"]
+[ext_resource type="Script" uid="uid://htfda8oveuhy" path="res://hands/lesson_celebration.gd" id="LessonCelebrationScript"]
+[ext_resource type="AudioStream" uid="uid://com3gtqqpykh1" path="res://assets/audio/observing_the_star.ogg" id="MoonAmbience"]
+[ext_resource type="Script" uid="uid://cltylpkv1stp6" path="res://hands/song_menu.gd" id="Script_song_menu"]
+
+[sub_resource type="StandardMaterial3D" id="Material_confetti"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="Mesh_confetti"]
+material = SubResource("Material_confetti")
+size = Vector3(0.009, 0.004, 0.003)
+
+[sub_resource type="Gradient" id="Gradient_confetti"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(1, 0.76, 0.3, 1, 0.37, 1, 0.89, 1, 0.88, 0.4, 1, 1, 1, 0.47, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5xor3"]
+albedo_color = Color(0.2, 0.2, 0.2, 0.6509804)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_piano_tip"]
+radius = 0.0045
+
+[sub_resource type="GDScript" id="GDScript_6uc5y"]
+script/source = "extends Node
+
+var xr_interface: XRInterface
+@onready var environment:Environment = $\"../WorldEnvironment\".environment
+
+func recenter():
+	$\"../XROrigin3D/XRCamera3D\".center()
+	pass
+
+func enable_passthrough() -> bool:
+	if xr_interface and xr_interface.is_passthrough_supported():		
+		return xr_interface.start_passthrough()
+	else:
+		var modes = xr_interface.get_supported_environment_blend_modes()
+		if xr_interface.XR_ENV_BLEND_MODE_ALPHA_BLEND in modes:
+			xr_interface.set_environment_blend_mode(xr_interface.XR_ENV_BLEND_MODE_ALPHA_BLEND)
+			return true
+		else:
+			return false
+			
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	xr_interface = XRServer.primary_interface	
+	if xr_interface and xr_interface.is_initialized():
+		print(\"OpenXR initialised successfully\")
+
+		# Turn off v-sync!
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+
+		# Change our main viewport to output to the HMD
+		get_viewport().use_xr = true
+		enable_passthrough()	
+		xr_interface.pose_recentered.connect(recenter)
+	pass # Replace with function body.
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+	
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2llr"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_00q4b"]
+size = Vector2(100, 100)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_307sh"]
+
+[sub_resource type="Environment" id="Environment_c4jos"]
+background_mode = 1
+background_color = Color(0.003, 0.004, 0.009, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="root" type="Node3D" unique_id=1496378130]
+
+[node name="content" type="Node3D" parent="." unique_id=351446812]
+
+[node name="WhiteKeys" type="Node3D" parent="content" unique_id=129734976 node_paths=PackedStringArray("lesson_label", "completion_sound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.209, -0.27, -0.26)
+script = ExtResource("8_nauh1")
+lesson_label = NodePath("LessonLabel")
+completion_sound = NodePath("CompletionSound")
+note_sounds = Array[AudioStream]([ExtResource("9_o84lk"), ExtResource("10_huadb"), ExtResource("11_1tbti"), ExtResource("12_b8aux"), ExtResource("13_exdd3"), ExtResource("14_rdsuw"), ExtResource("15_a0hdy")])
+
+[node name="LessonLabel" type="Label3D" parent="content/WhiteKeys" unique_id=934260776]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0.209, 0.105, -0.085)
+pixel_size = 0.00055
+outline_modulate = Color(0.046, 0.065, 0.1, 1)
+text = "Mary Had a Little Lamb"
+font = ExtResource("FontFile_lesson")
+outline_size = 4
+
+[node name="SongMenu" type="Node3D" parent="content/WhiteKeys" unique_id=1322738453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.209, 0.177, -0.14)
+script = ExtResource("Script_song_menu")
+
+[node name="CompletionSound" type="AudioStreamPlayer" parent="content/WhiteKeys" unique_id=462505378]
+stream = ExtResource("CompletionChime")
+volume_db = 20.174
+
+[node name="LessonCelebration" type="Node3D" parent="content/WhiteKeys" unique_id=939567487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.209, 0.1, 0.045)
+script = ExtResource("LessonCelebrationScript")
+
+[node name="Confetti" type="CPUParticles3D" parent="content/WhiteKeys/LessonCelebration" unique_id=310222843]
+emitting = false
+amount = 64
+lifetime = 1.15
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Mesh_confetti")
+emission_shape = 3
+emission_box_extents = Vector3(0.18, 0.01, 0.015)
+direction = Vector3(0, 1, 0.2)
+spread = 55.0
+gravity = Vector3(0, -0.75, 0)
+initial_velocity_min = 0.24
+initial_velocity_max = 0.52
+angular_velocity_min = -250.0
+angular_velocity_max = 250.0
+color_initial_ramp = SubResource("Gradient_confetti")
+
+[node name="VictoryBanner" type="Label3D" parent="content/WhiteKeys/LessonCelebration" unique_id=1077178663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.07)
+visible = false
+pixel_size = 0.0007
+modulate = Color(1, 0.85, 0.46, 1)
+outline_modulate = Color(0.09, 0.13, 0.25, 1)
+text = "SONG COMPLETE!"
+font = ExtResource("FontFile_lesson")
+font_size = 48
+outline_size = 8
+
+[node name="Earth" type="Sprite3D" parent="content" unique_id=312506441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2.5493793, -6.938258)
+pixel_size = 0.0008
+billboard = 1
+texture = ExtResource("BlueMarble")
+
+[node name="MoonAmbience" type="AudioStreamPlayer" parent="." unique_id=68119751]
+stream = ExtResource("MoonAmbience")
+volume_db = -10.101
+autoplay = true
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1130441161 node_paths=PackedStringArray("spawn_in_front")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10548, 0)
+near = 0.001
+script = ExtResource("16_r04c5")
+spawn_in_front = NodePath("../../content")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D" unique_id=2071563029]
+current = true
+
+[node name="left" type="XRNode3D" parent="XROrigin3D" unique_id=857214756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28372958, 0.03631089, 0)
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+
+[node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("24_bblix")]
+
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 226490359) index="0" unique_id=2056499427]
+surface_material_override/0 = SubResource("StandardMaterial3D_5xor3")
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 226490359) index="1" unique_id=269424477]
+
+[node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 226490359) index="2" unique_id=740102888]
+transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
+bone_name = "LeftIndexTip"
+bone_idx = 9
+
+[node name="right_hand" type="Area3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5" unique_id=1362912656 groups=["finger_tip"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5/right_hand" unique_id=710816926]
+shape = SubResource("SphereShape3D_piano_tip")
+
+[node name="right" type="XRNode3D" parent="XROrigin3D" unique_id=1332199885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382, 0, 0)
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+
+[node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("26_yj6em")]
+
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 683104400) index="0" unique_id=1016611463]
+bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
+bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
+bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
+bones/9/position = Vector3(-0.0144017115, -0.18588886, 0.055714846)
+bones/9/rotation = Quaternion(0.029629126, 0.7843349, -0.44617033, 0.42996845)
+bones/9/scale = Vector3(1, 1.0000001, 1.0000002)
+bones/13/position = Vector3(-0.014042869, -0.15854816, 0.04854116)
+bones/13/rotation = Quaternion(0.12692279, 0.7842564, -0.48233, 0.36903968)
+bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2104017783]
+surface_material_override/0 = SubResource("StandardMaterial3D_5xor3")
+
+[node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
+transform = Transform3D(0.9999999, 4.4703484e-07, 1.4901161e-07, -1.1920929e-07, 0.9999999, 2.682209e-07, -1.3411045e-07, -1.4901161e-08, 1.0000002, 0, 0, 1.4901161e-08)
+bone_name = "RightIndexTip"
+bone_idx = 9
+
+[node name="right_hand" type="Area3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5" unique_id=1248967195 groups=["finger_tip"]]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000004, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/right_hand" unique_id=734859244]
+shape = SubResource("SphereShape3D_piano_tip")
+
+[node name="start_passthrough" type="Node" parent="." unique_id=394152677]
+script = SubResource("GDScript_6uc5y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=954595673]
+transform = Transform3D(-0.486978, -0.857167, -0.16768, -0.325568, -1.4231e-08, 0.945518, -0.810468, 0.515038, -0.279066, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=195329942]
+
+[node name="ground" type="MeshInstance3D" parent="StaticBody3D" unique_id=1497994064]
+visible = false
+material_override = SubResource("StandardMaterial3D_m2llr")
+mesh = SubResource("PlaneMesh_00q4b")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2146540621]
+shape = SubResource("WorldBoundaryShape3D_307sh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=625995929]
+environment = SubResource("Environment_c4jos")
+
+[connection signal="lesson_completed" from="content/WhiteKeys" to="content/WhiteKeys/LessonCelebration" method="play"]
+
+[editable path="XROrigin3D/left/LeftHandHumanoid2"]
+[editable path="XROrigin3D/right/RightHandHumanoid2"]
